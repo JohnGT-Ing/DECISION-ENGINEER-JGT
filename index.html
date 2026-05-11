@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roadmap: Decision Engineer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Rajdhani', 'sans-serif'],
+                    },
+                    colors: {
+                        neon: {
+                            cyan: '#00f3ff',
+                            purple: '#bc13fe',
+                            dark: '#0a0a0f'
+                        }
+                    },
+                    boxShadow: {
+                        'neon': '0 0 10px rgba(0, 243, 255, 0.5), 0 0 20px rgba(0, 243, 255, 0.3)',
+                        'neon-purple': '0 0 10px rgba(188, 19, 254, 0.5), 0 0 20px rgba(188, 19, 254, 0.3)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #050505;
+            background-image: 
+                radial-gradient(circle at 15% 50%, rgba(0, 243, 255, 0.04) 0%, transparent 50%),
+                radial-gradient(circle at 85% 30%, rgba(188, 19, 254, 0.04) 0%, transparent 50%);
+            background-attachment: fixed;
+        }
+        
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .glass-panel:hover {
+            border-color: rgba(0, 243, 255, 0.4);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px -10px rgba(0, 243, 255, 0.15);
+        }
+
+        .timeline-line {
+            position: absolute;
+            left: 24px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(to bottom, 
+                transparent 0%, 
+                rgba(0, 243, 255, 0.5) 15%, 
+                rgba(188, 19, 254, 0.5) 85%, 
+                transparent 100%);
+        }
+
+        @media (min-width: 768px) {
+            .timeline-line {
+                left: 50%;
+                transform: translateX(-50%);
+            }
+        }
+
+        .node-dot {
+            transition: all 0.3s ease;
+        }
+
+        .glass-panel:hover .node-dot {
+            box-shadow: 0 0 15px #00f3ff;
+            background-color: #00f3ff;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="text-gray-300 min-h-screen font-sans antialiased overflow-x-hidden selection:bg-neon-cyan selection:text-black">
+
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-20 relative">
+        
+        <!-- Header -->
+        <header class="text-center mb-24 reveal">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-neon-cyan/30 bg-neon-cyan/5 text-neon-cyan text-xs font-mono mb-6 tracking-widest uppercase">
+                <i data-lucide="cpu" class="w-4 h-4"></i>
+                Perfil Estratégico
+            </div>
+            <h1 class="font-display text-5xl md:text-7xl font-bold text-white mb-4 tracking-tight">
+                DECISION <span class="text-transparent bg-clip-text bg-gradient-to-r from-neon-cyan to-neon-purple">ENGINEER</span>
+            </h1>
+            <p class="max-w-2xl mx-auto text-gray-400 text-lg md:text-xl font-light">
+                Transformando la incertidumbre operativa en estrategias cuantificables. La convergencia entre Logística 4.0, Ciencia de Datos y Mejora Continua.
+            </p>
+        </header>
+
+        <!-- Timeline Container -->
+        <div class="relative relative pt-10 pb-20">
+            <!-- Central Line -->
+            <div class="timeline-line hidden md:block"></div>
+
+            <!-- Phase 1 -->
+            <div class="relative flex flex-col md:flex-row justify-between items-center w-full mb-16 reveal">
+                <div class="hidden md:block w-5/12"></div>
+                <!-- Node -->
+                <div class="absolute left-6 md:left-1/2 transform -translate-x-1/2 flex items-center justify-center z-10 w-8 h-8 rounded-full bg-neon-dark border-2 border-neon-cyan node-dot">
+                    <div class="w-2 h-2 rounded-full bg-white"></div>
+                </div>
+                <div class="w-full pl-16 md:pl-0 md:w-5/12">
+                    <div class="glass-panel p-6 rounded-2xl relative group">
+                        <div class="absolute -inset-0.5 bg-gradient-to-r from-neon-cyan to-blue-500 rounded-2xl opacity-0 group-hover:opacity-20 blur transition duration-500"></div>
+                        <div class="relative">
+                            <h3 class="text-neon-cyan font-mono text-sm tracking-widest mb-1">FASE 01 // PRESENTE</h3>
+                            <h2 class="font-display text-2xl font-bold text-white mb-3">El Motor Analítico</h2>
+                            <p class="text-gray-400 text-sm mb-4 leading-relaxed">
+                                Dominio absoluto de estructuras de datos locales. Transformación de procesos manuales en flujos automatizados para impacto inmediato en operaciones logísticas.
+                            </p>
+                            <ul class="space-y-2 text-sm text-gray-300">
+                                <li class="flex items-start gap-2">
+                                    <i data-lucide="check-circle-2" class="w-5 h-5 text-neon-cyan shrink-0"></i>
+                                    <span><strong>Tecsup:</strong> Modelado avanzado con Excel & Power Query.</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <i data-lucide="crosshair" class="w-5 h-5 text-neon-cyan shrink-0"></i>
+                                    <span><strong>Logística Cuantitativa:</strong> Planeamiento de demanda y modelos estocásticos.</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Phase 2 -->
+            <div class="relative flex flex-col md:flex-row-reverse justify-between items-center w-full mb-16 reveal">
+                <div class="hidden md:block w-5/12"></div>
+                <!-- Node -->
+                <div class="absolute left-6 md:left-1/2 transform -translate-x-1/2 flex items-center justify-center z-10 w-8 h-8 rounded-full bg-neon-dark border-2 border-neon-cyan node-dot">
+                    <div class="w-2 h-2 rounded-full bg-white"></div>
+                </div>
+                <div class="w-full pl-16 md:pl-0 md:w-5/12 md:text-right">
+                    <div class="glass-panel p-6 rounded-2xl relative group">
+                        <div class="absolute -inset-0.5 bg-gradient-to-l from-neon-cyan to-blue-500 rounded-2xl opacity-0 group-hover:opacity-20 blur transition duration-500"></div>
+                        <div class="relative">
+                            <h3 class="text-neon-cyan font-mono text-sm tracking-widest mb-1">FASE 02 // ESCALAMIENTO</h3>
+                            <h2 class="font-display text-2xl font-bold text-white mb-3">Inteligencia Corporativa</h2>
+                            <p class="text-gray-400 text-sm mb-4 leading-relaxed">
+                                Trasladar los modelos estáticos a la nube. Diseño de arquitecturas de visualización que interactúen en tiempo real con las bases del ERP.
+                            </p>
+                            <ul class="space-y-2 text-sm text-gray-300 md:inline-block md:text-left">
+                                <li class="flex items-start gap-2">
+                                    <i data-lucide="bar-chart-3" class="w-5 h-5 text-neon-cyan shrink-0"></i>
+                                    <span><strong>Cibertec (Power BI):</strong> DAX Avanzado, Lenguaje M y automatización.</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <i data-lucide="database" class="w-5 h-5 text-neon-cyan shrink-0"></i>
+                                    <span><strong>SQL Server:</strong> Extracción directa, queries complejos e independencia de archivos planos.</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Phase 3 -->
+            <div class="relative flex flex-col md:flex-row justify-between items-center w-full mb-16 reveal">
+                <div class="hidden md:block w-5/12"></div>
+                <!-- Node -->
+                <div class="absolute left-6 md:left-1/2 transform -translate-x-1/2 flex items-center justify-center z-10 w-8 h-8 rounded-full bg-neon-dark border-2 border-neon-purple node-dot">
+                    <div class="w-2 h-2 rounded-full bg-white"></div>
+                </div>
+                <div class="w-full pl-16 md:pl-0 md:w-5/12">
+                    <div class="glass-panel p-6 rounded-2xl relative group">
+                        <div class="absolute -inset-0.5 bg-gradient-to-r from-neon-purple to-pink-500 rounded-2xl opacity-0 group-hover:opacity-20 blur transition duration-500"></div>
+                        <div class="relative">
+                            <h3 class="text-neon-purple font-mono text-sm tracking-widest mb-1">FASE 03 // ESTRUCTURA</h3>
+                            <h2 class="font-display text-2xl font-bold text-white mb-3">Mentalidad Black Belt</h2>
+                            <p class="text-gray-400 text-sm mb-4 leading-relaxed">
+                                Los datos sin contexto no sirven. Integración de metodologías rigurosas para encuadrar problemas antes de programar soluciones.
+                            </p>
+                            <ul class="space-y-2 text-sm text-gray-300">
+                                <li class="flex items-start gap-2">
+                                    <i data-lucide="git-merge" class="w-5 h-5 text-neon-purple shrink-0"></i>
+                                    <span><strong>Lean Six Sigma:</strong> Reducción implacable de variabilidad y desperdicios.</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <i data-lucide="scatter-chart" class="w-5 h-5 text-neon-purple shrink-0"></i>
+                                    <span><strong>Minitab/Estadística:</strong> Validación de hipótesis operativas.</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Phase 4 -->
+            <div class="relative flex flex-col md:flex-row-reverse justify-between items-center w-full mb-10 reveal">
+                <div class="hidden md:block w-5/12"></div>
+                <!-- Node -->
+                <div class="absolute left-6 md:left-1/2 transform -translate-x-1/2 flex items-center justify-center z-10 w-8 h-8 rounded-full bg-neon-dark border-2 border-neon-purple node-dot">
+                    <div class="w-2 h-2 rounded-full bg-white"></div>
+                </div>
+                <div class="w-full pl-16 md:pl-0 md:w-5/12 md:text-right">
+                    <div class="glass-panel p-6 rounded-2xl relative group">
+                        <div class="absolute -inset-0.5 bg-gradient-to-l from-neon-purple to-pink-500 rounded-2xl opacity-0 group-hover:opacity-20 blur transition duration-500"></div>
+                        <div class="relative">
+                            <h3 class="text-neon-purple font-mono text-sm tracking-widest mb-1">FASE 04 // LA FRONTERA</h3>
+                            <h2 class="font-display text-2xl font-bold text-white mb-3">Modelos Prescriptivos</h2>
+                            <p class="text-gray-400 text-sm mb-4 leading-relaxed">
+                                Cuando la estadística tradicional no alcanza. Delegar decisiones complejas a algoritmos para predecir y optimizar la cadena de suministro.
+                            </p>
+                            <ul class="space-y-2 text-sm text-gray-300 md:inline-block md:text-left">
+                                <li class="flex items-start gap-2">
+                                    <i data-lucide="terminal" class="w-5 h-5 text-neon-purple shrink-0"></i>
+                                    <span><strong>Python (Pandas/NumPy):</strong> Manipulación de Big Data.</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <i data-lucide="brain-circuit" class="w-5 h-5 text-neon-purple shrink-0"></i>
+                                    <span><strong>Machine Learning:</strong> Predicción de demanda y ruteo dinámico.</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer / Action -->
+        <div class="text-center mt-12 reveal">
+            <button onclick="window.print()" class="group relative px-6 py-3 font-mono text-sm uppercase tracking-widest text-white transition-colors hover:text-neon-cyan">
+                <span class="absolute inset-0 border border-neon-cyan/50 rounded-lg group-hover:shadow-[0_0_15px_rgba(0,243,255,0.4)] transition-all duration-300"></span>
+                <span class="relative flex items-center gap-2">
+                    <i data-lucide="download" class="w-4 h-4"></i> Guardar / Compartir Visión
+                </span>
+            </button>
+        </div>
+
+    </div>
+
+    <script>
+        // Initialize Icons
+        lucide.createIcons();
+
+        // Scroll Reveal Animation
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                var elementVisible = 100;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+        window.addEventListener("scroll", reveal);
+        reveal(); // Trigger on load
+    </script>
+</body>
+</html>
